@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'">
+<title>Strata • Community Journal</title><link rel="stylesheet" href="style.css">
+<header><strong>◢ STRATA</strong> Community <button id="backup">Export JSON</button></header>
+<main><p id="notice" role="alert"></p>
+<div class="bar"><h1>Trade journal</h1><input type="month" id="period" aria-label="Reporting month" required></div>
+<section id="stats"></section>
+<div class="grid"><div>
+<article><h2>Daily performance</h2><div id="calendar"></div><small>Daily net P&L in USD · Select a date to log a trade</small></article>
+<article><h2>Closed trades</h2><div id="entries"></div></article>
+</div><aside>
+<article><h2>Log a trade</h2>
+<form id="trade">
+<label>Date<input name="date" type="date" required></label>
+<label>Symbol<input name="symbol" placeholder="EURUSD" maxlength="18" pattern=".*\S.*" required></label>
+<label>Direction<select name="side"><option>Long</option><option>Short</option></select></label>
+<label>Net P&L after fees ($)<input name="pnl" type="number" step=".01" min="-100000000" max="100000000" required placeholder="-25.00"></label>
+<label>Review notes<textarea name="notes" maxlength="500" placeholder="What did you learn?"></textarea></label>
+<button class="primary" id="save">Save trade</button><button type="reset" id="cancel" hidden>Cancel edit</button></form></article>
+<article><h2>Risk calculator</h2><label>Balance ($)<input id="balance" type="number" min="0" step=".01" value="5000" required></label>
+<label>Risk (%)<input id="rate" type="number" min="0" max="100" step="any" value="1" required></label>
+<output id="risk"></output></article></aside></div>
+<footer>Stored in this browser only. Export a backup before clearing browser data.</footer></main>
+<script src="journal.js"></script></html>
